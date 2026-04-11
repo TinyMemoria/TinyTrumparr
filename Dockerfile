@@ -21,7 +21,8 @@ COPY trump_search.sh /usr/local/bin/trump_search.sh
 COPY entrypoint.sh /entrypoint.sh
 
 # Create a non-root user and group
-RUN groupadd -r tinyg && useradd -r -g tinyg tinyu
+RUN groupadd -r tinyg \
+ && useradd -r -g tinyg -s /usr/sbin/nologin -M tinyu
 
 # Correct permissions
 RUN chmod 0550 /usr/local/bin/trump_search.sh \
@@ -32,8 +33,8 @@ RUN chmod 0550 /usr/local/bin/trump_search.sh \
 LABEL org.opencontainers.image.description="Container to search for trumped movies, delete them, and search for new copy"
 
 # Set environment variables
-ENV PATH="/venv/bin:${PATH}"
-ENV SLEEP=15
+ENV PATH="/venv/bin:${PATH}" \
+    SLEEP=900
 
 # Set user to non-root
 USER tinyu
